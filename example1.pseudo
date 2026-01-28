@@ -1,0 +1,17 @@
+// Example 1: Basic arithmetic and conditionals
+declare a as integer
+declare b as integer
+declare max as integer
+
+print "Enter first number:"
+read a
+print "Enter second number:"
+read b
+
+if a > b then
+    max = a
+else
+    max = b
+end if
+
+print max

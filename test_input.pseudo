@@ -1,0 +1,179 @@
+// Inventory Management System - No Functions Version
+
+declare MAX_ITEMS as integer
+declare item_count as integer
+
+MAX_ITEMS = 20
+item_count = 0
+
+// Arrays for inventory
+declare item_ids as array of integer size 20
+declare item_quantities as array of integer size 20
+declare item_prices as array of integer size 20
+
+// Operation variables
+declare op_id as integer
+declare op_qty as integer
+declare op_price as integer
+declare op_i as integer
+
+// Search variables
+declare search_id as integer
+declare search_found as integer
+declare search_i as integer
+
+// Statistics variables
+declare total_value as integer
+declare total_items as integer
+declare stat_i as integer
+declare low_stock_count as integer
+declare low_i as integer
+
+// Report variables
+declare report_i as integer
+
+// Add initial inventory items
+item_ids[0] = 1001
+item_quantities[0] = 50
+item_prices[0] = 25
+item_count = 1
+
+item_ids[1] = 1002
+item_quantities[1] = 30
+item_prices[1] = 40
+item_count = 2
+
+item_ids[2] = 1003
+item_quantities[2] = 15
+item_prices[2] = 60
+item_count = 3
+
+item_ids[3] = 1004
+item_quantities[3] = 5
+item_prices[3] = 100
+item_count = 4
+
+// Display current inventory
+print 1000
+for report_i from 0 to item_count - 1 do
+    print item_ids[report_i]
+    print item_quantities[report_i]
+    print item_prices[report_i]
+end for
+
+// Calculate total inventory value
+total_value = 0
+for stat_i from 0 to item_count - 1 do
+    total_value = total_value + item_quantities[stat_i] * item_prices[stat_i]
+end for
+print 2000
+print total_value
+
+// Count total items in stock
+total_items = 0
+for stat_i from 0 to item_count - 1 do
+    total_items = total_items + item_quantities[stat_i]
+end for
+print 2100
+print total_items
+
+// Find low stock items (quantity < 10)
+print 3000
+low_stock_count = 0
+for low_i from 0 to item_count - 1 do
+    if item_quantities[low_i] < 10 then
+        print item_ids[low_i]
+        print item_quantities[low_i]
+        low_stock_count = low_stock_count + 1
+    end if
+end for
+print 3100
+print low_stock_count
+
+// Search for specific item
+search_id = 1003
+search_found = 0
+print 4000
+print search_id
+
+for search_i from 0 to item_count - 1 do
+    if item_ids[search_i] == search_id then
+        print 4100
+        print item_ids[search_i]
+        print item_quantities[search_i]
+        print item_prices[search_i]
+        search_found = 1
+    end if
+end for
+
+if search_found == 0 then
+    print 4200
+end if
+
+// Update quantity (restock item 1002)
+op_id = 1002
+op_qty = 25
+search_found = 0
+
+for op_i from 0 to item_count - 1 do
+    if item_ids[op_i] == op_id then
+        item_quantities[op_i] = item_quantities[op_i] + op_qty
+        print 5000
+        print op_id
+        print item_quantities[op_i]
+        search_found = 1
+    end if
+end for
+
+// Add new item
+op_id = 1005
+op_qty = 40
+op_price = 75
+
+if item_count < MAX_ITEMS then
+    item_ids[item_count] = op_id
+    item_quantities[item_count] = op_qty
+    item_prices[item_count] = op_price
+    item_count = item_count + 1
+    print 6000
+    print op_id
+else
+    print 6100
+end if
+
+// Sell item (reduce quantity)
+op_id = 1001
+op_qty = 10
+search_found = 0
+
+for op_i from 0 to item_count - 1 do
+    if item_ids[op_i] == op_id then
+        if item_quantities[op_i] >= op_qty then
+            item_quantities[op_i] = item_quantities[op_i] - op_qty
+            print 7000
+            print op_id
+            print op_qty
+            search_found = 1
+        else
+            print 7100
+        end if
+    end if
+end for
+
+// Final inventory report
+print 8000
+for report_i from 0 to item_count - 1 do
+    print item_ids[report_i]
+    print item_quantities[report_i]
+    print item_prices[report_i]
+end for
+
+// Recalculate final total value
+total_value = 0
+for stat_i from 0 to item_count - 1 do
+    total_value = total_value + item_quantities[stat_i] * item_prices[stat_i]
+end for
+print 9000
+print total_value
+
+print 9999

@@ -1,0 +1,26 @@
+# Compiled files
+*.o
+*.out
+*.dSYM/
+pseudo_compiler
+pseudo_compiler.dSYM/
+lex.yy.c
+y.tab.c
+y.tab.h
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Generated output
+*.asm

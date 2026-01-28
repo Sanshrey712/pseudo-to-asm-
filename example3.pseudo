@@ -1,0 +1,17 @@
+// Example 3: Functions
+function fibonacci(n as integer) returns integer
+    declare result as integer
+    
+    if n <= 1 then
+        result = n
+    else
+        result = fibonacci(n - 1) + fibonacci(n - 2)
+    end if
+    
+    return result
+end function
+
+declare i as integer
+for i from 0 to 10 do
+    print fibonacci(i)
+end for

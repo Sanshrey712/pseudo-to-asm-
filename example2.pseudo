@@ -1,0 +1,13 @@
+// Example 2: Loops and arrays
+declare arr as array of integer size 10
+declare i as integer
+declare sum as integer
+
+sum = 0
+
+for i from 0 to 9 do
+    arr[i] = i * i
+    sum = sum + arr[i]
+end for
+
+print sum
